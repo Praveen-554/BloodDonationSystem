@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home | Blood Donation System</title>
+
+  <style>
+    /* ========== RESET ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    :root {
+      --primary: #e63946;
+      --secondary: #1d3557;
+      --light: #f8f9fa;
+      --dark: #222;
+      --header-height: 70px;
+    }
+
+    /* ========== PAGE LAYOUT ========== */
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      color: var(--dark);
+      padding-top: var(--header-height);
+    }
+
+    main {
+      flex: 1;
+    }
+
+    /* ========== HEADER (FIXED) ========== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--header-height);
+      z-index: 1000;
+      background: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 50px;
+    }
+
+    header h1 {
+      font-size: clamp(18px, 2.5vw, 24px);
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    header nav a.logout-btn {
+      background: var(--secondary);
+      color: white;
+      padding: 8px 20px;
+      border-radius: 5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    header nav a.logout-btn:hover {
+      background: #457b9d;
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    /* ========== WELCOME SECTION ========== */
+    .welcome {
+      background: linear-gradient(to right, #e63946, #ff6b6b);
+      color: white;
+      text-align: center;
+      padding: clamp(60px, 10vw, 90px) 20px;
+    }
+
+    .welcome h2 {
+      font-size: clamp(26px, 5vw, 36px);
+      margin-bottom: 10px;
+    }
+
+    .welcome p {
+      font-size: clamp(15px, 3vw, 18px);
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ========== DASHBOARD ========== */
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      padding: 60px 40px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .card {
+      background: var(--light);
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      padding: 30px 25px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+    }
+
+    .card h3 {
+      color: var(--primary);
+      margin-bottom: 15px;
+      font-size: 20px;
+    }
+
+    .card p {
+      font-size: 15px;
+      margin-bottom: 20px;
+      line-height: 1.6;
+      color: #444;
+    }
+
+    /* ========== BUTTON LINKS ========== */
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 10px 26px;
+      border-radius: 5px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #c71c2b;
+      transform: scale(1.05);
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: #222;
+      color: #ccc;
+      text-align: center;
+      padding: 15px 10px;
+      font-size: 14px;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      header {
+        padding: 10px 20px;
+        flex-direction: column;
+        gap: 6px;
+        height: auto;
+      }
+
+      body {
+        padding-top: 95px;
+      }
+
+      .dashboard {
+        padding: 40px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>Blood Donation System</h1>
+    <nav>
+      <a href="index.html" class="logout-btn">Logout</a>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- WELCOME -->
+    <section class="welcome">
+      <h2>Welcome, Donor ❤️</h2>
+      <p>We appreciate your contribution towards saving lives. Explore the options below.</p>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section class="dashboard">
+
+      <div class="card">
+        <h3>Find Donors</h3>
+        <p>Search for donors by city and blood group to locate nearby lifesavers.</p>
+        <a href="usermainpage.html" class="btn">Search Now</a>
+      </div>
+
+      <div class="card">
+        <h3>My Profile</h3>
+        <p>View or update your personal and donation details anytime.</p>
+        <a href="profile.jsp" class="btn">View Profile</a>
+      </div>
+
+      <div class="card">
+        <h3>Blood Donation Flowchart</h3>
+        <p>A quick visual guide showing which blood groups can donate to others.</p>
+        <a href="bloodflowchart.html" class="btn">View</a>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2025 Blood Donation System | Developed by Praveen A
+  </footer>
+
+</body>
+</html>

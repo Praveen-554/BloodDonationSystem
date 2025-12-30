@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Blood Donation Flowchart</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    /* ========== RESET ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", Arial, sans-serif;
+    }
+
+    :root {
+      --primary: #e63946;
+      --secondary: #1d3557;
+      --header-height: 70px;
+    }
+
+    /* ========== PAGE LAYOUT (REAL WORLD) ========== */
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #ffe6e6;
+      padding-top: var(--header-height);
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 10px 40px;
+      overflow-x: hidden;
+    }
+
+    /* ========== HEADER (FIXED) ========== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--header-height);
+      z-index: 1000;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    header h1 {
+      font-size: clamp(18px, 2.5vw, 24px);
+      letter-spacing: 0.6px;
+    }
+
+    /* ========== BACK BUTTON (REAL WORLD STANDARD) ========== */
+    .back-btn {
+      align-self: flex-start;
+      margin-bottom: 16px;
+      background: #333;
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: background 0.3s;
+    }
+
+    .back-btn:hover {
+      background: #555;
+    }
+
+    /* ========== TITLE ========== */
+    h2 {
+      color: #c71c2b;
+      font-size: clamp(16px, 3vw, 22px);
+      margin-bottom: 20px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* ========== FLOWCHART CONTAINER ========== */
+    .flowchart-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .flowchart {
+      width: min(1200px, 98%);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .group-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .blood-box {
+      min-width: 52px;
+      height: 36px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 10px;
+      animation: riseBox 0.8s ease;
+      white-space: nowrap;
+    }
+
+    .donor-label {
+      font-size: 10px;
+      background: #fce4ec;
+      color: #444;
+      border-radius: 6px;
+      margin-left: 4px;
+      padding: 1px 6px;
+      font-weight: 600;
+    }
+
+    .recipient-label {
+      font-size: 10px;
+      background: #e63946;
+      color: #fff;
+      border-radius: 6px;
+      margin-left: 4px;
+      padding: 1px 6px;
+    }
+
+    /* ========== BLOOD COLORS ========== */
+    .blood-Ap { background: #ff6666; }
+    .blood-An { background: #d72660; }
+    .blood-Bp { background: #ff9966; color: #222; }
+    .blood-Bn { background: #e96d28; }
+    .blood-ABp { background: #ffe156; color: #222; }
+    .blood-ABn { background: #f9b913; color: #222; }
+    .blood-Op { background: #66ccff; color: #222; }
+    .blood-On { background: #2779a5; }
+
+    .arrow {
+      font-size: 20px;
+      color: #ff4d4d;
+      animation: bounceArrow 0.9s infinite alternate;
+    }
+
+    @keyframes bounceArrow {
+      from { transform: translateY(0); }
+      to { transform: translateY(-6px); }
+    }
+
+    @keyframes riseBox {
+      from { opacity: 0; transform: translateY(10px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ========== FOOTER (STICKY) ========== */
+    footer {
+      background: #222;
+      color: #ccc;
+      text-align: center;
+      padding: 14px 10px;
+      font-size: 14px;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 600px) {
+      .blood-box {
+        font-size: 11px;
+        min-width: 36px;
+        height: 26px;
+      }
+      .arrow {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Blood Donation System</h1>
+</header>
+
+<main>
+
+  <!-- BACK NAVIGATION -->
+  <a href="userhomepage.html" class="back-btn">← Back</a>
+
+  <h2>Blood Donation Compatibility Flowchart</h2>
+
+  <div class="flowchart-wrapper">
+    <div class="flowchart">
+
+      <!-- O- -->
+      <div class="group-row">
+        <div class="blood-box blood-On">O−<span class="donor-label">Donor</span></div>
+        <span class="arrow">→</span>
+        <div class="blood-box blood-On">O−<span class="recipient-label">Recipient</span></div>
+        <span class="arrow">→</span>
+        <div class="blood-box blood-Op">O+</div>
+        <span class="arrow">→</span>
+        <div class="blood-box blood-An">A−</div>
+        <span class="arrow">→</span>
+        <div class="blood-box blood-Ap">A+</div>
+        <span class="arrow">→</span>
+        <div class="blood-box blood-Bn">B−</div>
+        <span class="arrow">→</span>
+        <div class="blood-box blood-Bp">B+</div>
+        <span class="arrow">→</span>
+        <div class="blood-box blood-ABn">AB−</div>
+        <span class="arrow">→</span>
+        <div class="blood-box blood-ABp">AB+</div>
+      </div>
+
+      <!-- O+ -->
+      <div class="group-row">
+        <div class="blood-box blood-Op">O+<span class="donor-label">Donor</span></div>
+        <span class="arrow">→</span>
+        <div class="blood-box blood-Op">O+<span class="recipient-label">Recipient</span></div>
+        <span class="arrow">→</span>
+        <div class="blood-box blood-Ap">A+</div>
+        <span class="arrow">→</span>
+        <div class="blood-box blood-Bp">B+</div>
+        <span class="arrow">→</span>
+        <div class="blood-box blood-ABp">AB+</div>
+      </div>
+
+      <!-- A- -->
+      <div class="group-row">
+        <div class="blood-box blood-An">A−<span class="donor-label">Donor</span></div>
+        <span class="arrow">→</span>
+        <div class="blood-box blood-An">A−<span class="recipient-label">Recipient</span></div>
+        <span class="arrow">→</span>
+        <div class="blood-box blood-Ap">A+</div>
+        <span class="arrow">→</span>
+        <div class="blood-box blood-ABn">AB−</div>
+        <span class="arrow">→</span>
+        <div class="blood-box blood-ABp">AB+</div>
+      </div>
+
+      <!-- A+ -->
+      <div class="group-row">
+        <div class="blood-box blood-Ap">A+<span class="donor-label">Donor</span></div>
+        <span class="arrow">→</span>
+        <div class="blood-box blood-Ap">A+<span class="recipient-label">Recipient</span></div>
+        <span class="arrow">→</span>
+        <div class="blood-box blood-ABp">AB+</div>
+      </div>
+
+      <!-- B- -->
+      <div class="group-row">
+        <div class="blood-box blood-Bn">B−<span class="donor-label">Donor</span></div>
+        <span class="arrow">→</span>
+        <div class="blood-box blood-Bn">B−<span class="recipient-label">Recipient</span></div>
+        <span class="arrow">→</span>
+        <div class="blood-box blood-Bp">B+</div>
+        <span class="arrow">→</span>
+        <div class="blood-box blood-ABn">AB−</div>
+        <span class="arrow">→</span>
+        <div class="blood-box blood-ABp">AB+</div>
+      </div>
+
+      <!-- B+ -->
+      <div class="group-row">
+        <div class="blood-box blood-Bp">B+<span class="donor-label">Donor</span></div>
+        <span class="arrow">→</span>
+        <div class="blood-box blood-Bp">B+<span class="recipient-label">Recipient</span></div>
+        <span class="arrow">→</span>
+        <div class="blood-box blood-ABp">AB+</div>
+      </div>
+
+      <!-- AB- -->
+      <div class="group-row">
+        <div class="blood-box blood-ABn">AB−<span class="donor-label">Donor</span></div>
+        <span class="arrow">→</span>
+        <div class="blood-box blood-ABn">AB−<span class="recipient-label">Recipient</span></div>
+        <span class="arrow">→</span>
+        <div class="blood-box blood-ABp">AB+</div>
+      </div>
+
+      <!-- AB+ -->
+      <div class="group-row">
+        <div class="blood-box blood-ABp">AB+<span class="donor-label">Donor</span></div>
+        <span class="arrow">→</span>
+        <div class="blood-box blood-ABp">AB+<span class="recipient-label">Recipient</span></div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  © 2025 Blood Donation System
+</footer>
+
+</body>
+</html>

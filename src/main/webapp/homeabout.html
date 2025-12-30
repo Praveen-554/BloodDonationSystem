@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About & Contact | Blood Donation System</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+    /* ========== RESET ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    :root {
+      --primary: #e63946;
+      --dark: #1a1a1a;
+      --header-height: 70px;
+    }
+
+    /* ========== PAGE LAYOUT ========== */
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(135deg, #e63946, #1a1a1a);
+      color: #fff;
+      padding-top: var(--header-height);
+    }
+
+    /* ========== HEADER (FIXED) ========== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--header-height);
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    header h1 {
+      font-size: clamp(18px, 2.5vw, 24px);
+      letter-spacing: 1px;
+    }
+
+    /* ========== MAIN ========== */
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      padding: 30px 15px 40px;
+      animation: fadeIn 0.8s ease;
+    }
+
+    /* ========== BACK BUTTON (REAL-WORLD STANDARD) ========== */
+    .back-btn {
+      position: absolute;
+      top: 90px;
+      left: 20px;
+      background: #333;
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: background 0.3s;
+    }
+
+    .back-btn:hover {
+      background: #555;
+    }
+
+    /* ========== CONTENT BOX ========== */
+    .content {
+      max-width: 900px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 35px 30px;
+      border-radius: 16px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.35);
+      text-align: center;
+      display: none;
+    }
+
+    h1 {
+      color: #ffd6d6;
+    }
+
+    h2 {
+      color: #ffb3b3;
+      margin-top: 20px;
+    }
+
+    p {
+      line-height: 1.8;
+      margin-top: 12px;
+      color: #f5f5f5;
+    }
+
+    /* ========== CONTACT FORM ========== */
+    .contact {
+      margin-top: 25px;
+    }
+
+    .contact input,
+    .contact textarea {
+      width: 100%;
+      max-width: 500px;
+      padding: 10px;
+      margin: 8px auto;
+      display: block;
+      border: none;
+      border-radius: 6px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .contact button {
+      background: #ff6b6b;
+      color: #fff;
+      border: none;
+      padding: 10px 30px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      margin-top: 10px;
+    }
+
+    .contact button:hover {
+      background: #e63946;
+      transform: scale(1.05);
+    }
+
+    /* ========== FOOTER (STICKY) ========== */
+    footer {
+      background: #111;
+      text-align: center;
+      padding: 14px 10px;
+      font-size: 14px;
+      color: #ccc;
+    }
+
+    /* ========== ANIMATION ========== */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 600px) {
+      .content {
+        padding: 25px 18px;
+      }
+
+      .back-btn {
+        top: 85px;
+        left: 12px;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+  <h1>Blood Donation System</h1>
+</header>
+
+<!-- BACK NAVIGATION -->
+<a href="index.html" class="back-btn">← Back</a>
+
+<!-- MAIN -->
+<main>
+
+  <!-- ABOUT SECTION -->
+  <div id="about-section" class="content">
+    <h1>About the Blood Donation System</h1>
+
+    <h2>How It Helps Society</h2>
+    <p>
+      The Blood Donation System connects donors and recipients efficiently.
+      In critical times, access to compatible blood can save lives.
+      Donors can register and recipients can locate them by blood group and area.
+    </p>
+
+    <p>
+      This digital system reduces manual processes and promotes awareness of
+      voluntary blood donation — because every drop counts.
+    </p>
+  </div>
+
+  <!-- CONTACT SECTION -->
+  <div id="contact-section" class="content">
+    <h1>Contact Us</h1>
+
+    <p>If you have questions or want to collaborate, reach out to us below:</p>
+
+    <div class="contact">
+      <form id="contactForm">
+        <input type="text" placeholder="Your Name" required />
+        <input type="email" placeholder="Your Email" required />
+        <textarea rows="4" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  © 2025 Blood Donation System
+</footer>
+
+<script>
+  // Page switch using URL param
+  const params = new URLSearchParams(window.location.search);
+  const page = params.get("page");
+
+  const about = document.getElementById("about-section");
+  const contact = document.getElementById("contact-section");
+
+  if (page === "contact") {
+    contact.style.display = "block";
+  } else {
+    about.style.display = "block";
+  }
+
+  // Contact form UX
+  document.getElementById("contactForm")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    alert("✅ Thank you! Your message has been sent successfully.");
+    e.target.reset();
+  });
+</script>
+
+</body>
+</html>

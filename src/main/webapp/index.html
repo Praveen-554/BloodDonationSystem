@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blood Donation System</title>
+
+  <style>
+    /* ========== GLOBAL RESET ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    :root {
+      --primary: #e63946;
+      --dark: #222;
+      --light: #f8f9fa;
+      --header-height: 70px;
+    }
+
+    /* ========== PAGE STRUCTURE (Sticky Footer) ========== */
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      color: var(--dark);
+      padding-top: var(--header-height);
+    }
+
+    main {
+      flex: 1; /* pushes footer to bottom */
+    }
+
+    /* ========== HEADER (FIXED) ========== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--header-height);
+      z-index: 1000;
+
+      background: var(--primary);
+      color: #fff;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 50px;
+    }
+
+    header h1 {
+      font-size: clamp(18px, 2.5vw, 24px);
+      letter-spacing: 1px;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* ========== HERO SECTION ========== */
+    .hero {
+      background: linear-gradient(to right, #e63946, #ff6b6b);
+      color: white;
+      text-align: center;
+      padding: clamp(70px, 12vw, 100px) 20px;
+    }
+
+    .hero h2 {
+      font-size: clamp(26px, 5vw, 40px);
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: clamp(15px, 3vw, 18px);
+      max-width: 700px;
+      margin: 0 auto 30px;
+      line-height: 1.6;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: #fff;
+      color: var(--primary);
+      border: none;
+      padding: 12px 28px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      min-width: 150px;
+    }
+
+    .btn:hover {
+      background: #ffdddd;
+      transform: translateY(-2px);
+    }
+
+    /* ========== FEATURES ========== */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      padding: 60px 40px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .feature-box {
+      background: var(--light);
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      padding: 30px 25px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .feature-box:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .feature-box h3 {
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    /* ========== FOOTER (STICKY, NOT FIXED) ========== */
+    footer {
+      background: var(--dark);
+      color: #ccc;
+      text-align: center;
+      padding: 15px 10px;
+      font-size: 14px;
+    }
+
+    /* ========== RESPONSIVE HEADER ========== */
+    @media (max-width: 768px) {
+      header {
+        padding: 10px 20px;
+        flex-direction: column;
+        height: auto;
+        gap: 6px;
+      }
+
+      body {
+        padding-top: 95px;
+      }
+
+      nav {
+        gap: 15px;
+      }
+
+      nav a {
+        font-size: 14px;
+      }
+
+      .features {
+        padding: 40px 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .btn {
+        width: 100%;
+        max-width: 280px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header>
+    <h1>Blood Donation System</h1>
+    <nav>
+      <a href="homeabout.html?page=about">About</a>
+      <a href="homeabout.html?page=contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <h2>Donate Blood, Save Lives ❤️</h2>
+      <p>Join our mission to make blood accessible for everyone in need.</p>
+
+      <div class="btn-group">
+        <button class="btn" onclick="location.href='userlogin.jsp'">User Login</button>
+        <button class="btn" onclick="location.href='registration.jsp'">Register</button>
+        <button class="btn" onclick="location.href='adminlogin.jsp'">Admin Login</button>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features">
+      <div class="feature-box">
+        <h3>Register as Donor</h3>
+        <p>Join our community by registering with your details and blood group.</p>
+      </div>
+      <div class="feature-box">
+        <h3>Request Blood</h3>
+        <p>Post an urgent blood request and find compatible donors quickly.</p>
+      </div>
+      <div class="feature-box">
+        <h3>Find Donors</h3>
+        <p>Search donors by blood type and city to locate nearby lifesavers.</p>
+      </div>
+      <div class="feature-box">
+        <h3>Admin Dashboard</h3>
+        <p>Admins can manage donor data, requests, and system reports efficiently.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    © 2025 Blood Donation System | Developed by A. Praveen
+  </footer>
+
+</body>
+</html>
